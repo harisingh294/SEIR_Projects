@@ -106,23 +106,30 @@ def run(website_link, name):
 
     return sim
 
-if len(sys.argv) < 3:
-    print("Run like this: python project.py <URL1> <URL2>")
+if len(sys.argv) < 2:
+    print("Run like this: python scraper.py <URL1> <URL2>")
     sys.exit(1)
 
-website_1 = sys.argv[1]
-website_2= sys.argv[2]
+# If only one website is given
+if len(sys.argv) == 2:
+    website_1 = sys.argv[1]
+    hash_value_1 = run(website_1, "Single Page")
 
-hash_value_1 = run(website_1, "First Page")
-hash_value_2 = run(website_2, "Second Page")
+    print("\nHash value:", hash_value_1)
 
-print("\n Final Result.")
+# If two websites are given
+elif len(sys.argv) >= 3:
+    website_1 = sys.argv[1]
+    website_2 = sys.argv[2]
 
-similarity_persentage = check_similarity(hash_value_1, hash_value_2)# function calling 
-common_bits = check_similarity(hash_value_1, hash_value_2)# function calling 
+    hash_value_1 = run(website_1, "First Page")
+    hash_value_2 = run(website_2, "Second Page")
 
+    print("\nFinal Result.")
 
+    same_bits, similarity_percentage = check_similarity(hash_value_1, hash_value_2)
 
-print("Hash value 1:", hash_value_1)
-print("Hash value 2:", hash_value_2)
-print("Matching bits:", common_bits,"%")
+    print("Hash value 1:", hash_value_1)
+    print("Hash value 2:", hash_value_2)
+    print("Matching bits:", same_bits)
+    print("Similarity percentage:", similarity_percentage, "%")
